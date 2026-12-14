@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "author": "Darwin WasWrong",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 96, "left": 0, "attrs": {} },
+    {
+      "type": "chip-neo6m",
+      "id": "gps1",
+      "top": -144,
+      "left": 163.2,
+      "attrs": { "lat": "51.4779", "lon": "-0.0015" }
+    }
+  ],
+  "connections": [
+    [ "gps1:VCC", "uno:5V", "red", [ "h-48", "*" ] ],
+    [ "gps1:GND", "uno:GND.1", "black", [ "h-38.4", "*" ] ],
+    [ "gps1:TX", "uno:4", "green", [ "h-28.8", "*" ] ],
+    [ "gps1:RX", "uno:3", "blue", [ "h19.2", "v163.2", "*" ] ],
+    [ "gps1:PPS", "uno:2", "orange", [ "h28.8", "v172.8", "*" ] ]
+  ],
+  "dependencies": { "chip-neo6m": "github:DarwinWasWrong/wokwi-neo6m-chip@1.0.0" }
+}
