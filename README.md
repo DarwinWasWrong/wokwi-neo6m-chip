@@ -155,7 +155,7 @@ Tested in Wokwi with an Arduino Uno and TinyGPSPlus:
 Written by Claude (Anthropic's AI model, using Claude Code), working with
 Darwin WasWrong.
 
-Thanks to AnonEngineering for spotting that the PPS LED never lit.
+Thanks to AnonEngineering for spotting and fixing the PPS LED, which never lit.
 
 ## License
 
