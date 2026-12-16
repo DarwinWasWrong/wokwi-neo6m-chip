@@ -135,7 +135,8 @@ Tested in Wokwi with an Arduino Uno and TinyGPSPlus:
 - The banner arrives, then sentences with no fix, then a 3D fix at 3 s. All
   checksums are valid and TinyGPSPlus counts no failures.
 - At the defaults it reads 51.477901, -0.001500, 45.0 m, 8 satellites and
-  HDOP 1.05, with a PPS pulse each second.
+  HDOP 1.05, with a PPS pulse each second and the PPS LED lit for about 10% of
+  the time (61 blinks in about a minute).
 - At 36 km/h heading 90, longitude grows 0.000144° a second, which is 10 m at
   this latitude.
 - 3 satellites give a 2D fix with HDOP 1.80.

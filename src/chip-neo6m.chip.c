@@ -464,11 +464,16 @@ static void on_epoch(void *user_data) {
     if (c->ubx_rate[m] && c->epoch % c->ubx_rate[m] == 0) send_ubx_nav(c, m);
 }
 
+static void draw(chip_t *c);
+
+// The pulse is as long as the display refresh period, so the LED is redrawn
+// at each edge instead of waiting for the next refresh.
 static void on_pps(void *user_data) {
   chip_t *c = user_data;
   if (!c->fix) return;
   pin_write(c->pps, HIGH);
   c->pps_on = true;
+  draw(c);                                         // LED on
   timer_start(c->pps_off_timer, 100000, false);
 }
 
@@ -476,6 +481,7 @@ static void on_pps_off(void *user_data) {
   chip_t *c = user_data;
   pin_write(c->pps, LOW);
   c->pps_on = false;
+  draw(c);                                         // LED off
 }
 
 static void set_rate(chip_t *c, uint32_t ms) {
