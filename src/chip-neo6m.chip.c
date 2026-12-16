@@ -11,7 +11,9 @@
 // The position, altitude, speed, heading, satellite count and signal come
 // from sliders. With a speed set, the position moves along the heading.
 //
-// Written by Claude (Anthropic) with Darwin WasWrong. MIT license.
+// Written by Claude (Anthropic) with Darwin WasWrong. Co-author: AnonEngineering,
+// who spotted that the PPS LED never lit; Gemini (Google) wrote that fix.
+// MIT license.
 
 #include "wokwi-api.h"
 #include <stdint.h>
